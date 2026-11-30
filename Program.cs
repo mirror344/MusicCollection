@@ -50,4 +50,12 @@ Console.WriteLine();
 Console.WriteLine($"Количество песен «The Weeknd»: {playlist.CountSongPerformer("The Weeknd")}");
 
 
+Console.WriteLine($"Состояние до добавления: {photograph.IsLiked}");
+FavoriteSong new_liked = new FavoriteSong(1, "dsdsds");
 
+Console.WriteLine($"Начало добавления: {new_liked.TryStart(photograph)}");
+Console.WriteLine($"Отказ начала: {new_liked.TryStart(window_shopper)}");
+Console.WriteLine($"Конец добавления: {new_liked.TryFinish()}");
+Console.WriteLine($"Отказ повтора: {new_liked.TryFinish()}");
+Console.WriteLine($"Состояние после добавления {photograph.IsLiked}");
+Console.WriteLine(new_liked.GetNote());

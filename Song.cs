@@ -41,6 +41,8 @@ public class Song {
     public int Year { get; private set; }
     public int Likes { get; private set; }
 
+    public bool IsLiked {get; private set; }
+
     public Song(string name, string performer, string album, int year) {
         Name = name;
         Performer = performer;
@@ -69,6 +71,10 @@ public class Song {
         }
 
         Year = year_new;
+    }
+
+    public void Liked() {
+        IsLiked = true;
     }
 
     public string GetInfo() {
