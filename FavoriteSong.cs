@@ -2,7 +2,7 @@ public class FavoriteSong {
     public int Number { get; private set; }
     public string Note {get; set;}
     public Song? SelectedSong { get; private set; }
-    public bool IsComplated { get; private set; }
+    public FavoriteSongStatus Status { get; private set; }
 
     public FavoriteSong(int number, string note) {
         Number = number;
@@ -13,25 +13,23 @@ public class FavoriteSong {
         else {
             Note = note.Trim();
         }
+
+        SelectedSong = null;
+        Status = FavoriteSongStatus.NotLiked;
     }
 
     public bool TryStart(Song song) {
-        if (IsComplated) {
-            return false;
-        }
-        if (SelectedSong != null) {
-            return false;
-        }
-        if (song.IsLiked) {
+        if (Status != FavoriteSongStatus.NotLiked) {
             return false;
         }
 
         SelectedSong = song;
+        Status = FavoriteSongStatus.Selected;
         return true;
     }
 
     public bool TryFinish() {
-        if (IsComplated) {
+        if (Status == FavoriteSongStatus.Selected) {
             return false;
         }
         
@@ -44,7 +42,16 @@ public class FavoriteSong {
         }
 
         song.Liked();
-        IsComplated = true;
+        Status = FavoriteSongStatus.Liked;
+        return true;
+    }
+
+    public bool TryDelete() {
+        if (Status != FavoriteSongStatus.NotLiked && Status != FavoriteSongStatus.Selected) {
+            return false;
+        }
+
+        Status = FavoriteSongStatus.Deleted;
         return true;
     }
 

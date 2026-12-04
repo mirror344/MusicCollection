@@ -59,3 +59,10 @@ Console.WriteLine($"Конец добавления: {new_liked.TryFinish()}");
 Console.WriteLine($"Отказ повтора: {new_liked.TryFinish()}");
 Console.WriteLine($"Состояние после добавления {photograph.IsLiked}");
 Console.WriteLine(new_liked.GetNote());
+
+Console.WriteLine();
+
+FavoriteSong new_liked2 = new FavoriteSong(2, "dsdsds");
+Console.WriteLine($"Начало добавления: {new_liked2.TryStart(window_shopper)}");
+Console.WriteLine($"Отказ начала: {new_liked2.TryStart(false_alarm)}");
+Console.WriteLine($"Удаление: {new_liked2.TryDelete()}");
